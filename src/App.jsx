@@ -103,7 +103,7 @@ function App() {
         [category.id]: nextArticles,
       }));
     } catch (fetchError) {
-      setError('기사를 불러오지 못했습니다. 배포 환경의 OPENAI_API_KEY 또는 GEMINI_API_KEY 설정을 확인해주세요.');
+      setError('기사를 불러오지 못했습니다. Vercel의 OPENAI_API_KEY 설정 후 Redeploy가 필요합니다.');
     } finally {
       setLoading(false);
     }

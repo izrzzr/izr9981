@@ -56,6 +56,8 @@ git push -u origin main
 
 Vercel은 Vite 프론트엔드와 `api/news.js` 서버리스 함수를 자동으로 인식합니다.
 
+이미 배포한 뒤 환경변수를 추가했다면 `Deployments`에서 최신 배포를 `Redeploy`해야 새 키가 적용됩니다.
+
 ## 주의
 
 `.env` 파일은 절대 GitHub에 올리지 마세요. 이 프로젝트의 `.gitignore`에 이미 제외되어 있습니다.

@@ -1,4 +1,4 @@
-const OPENAI_MODEL = 'gpt-5';
+const OPENAI_MODEL = 'gpt-4.1-mini';
 const GEMINI_MODEL = 'gemini-2.5-flash';
 
 const CATEGORIES = {
@@ -74,8 +74,6 @@ async function callOpenAI(category) {
             properties: {
               articles: {
                 type: 'array',
-                minItems: 1,
-                maxItems: 3,
                 items: {
                   type: 'object',
                   additionalProperties: false,
@@ -98,7 +96,8 @@ async function callOpenAI(category) {
   });
 
   if (!response.ok) {
-    throw new Error(`OpenAI request failed: ${response.status}`);
+    const detail = await response.text();
+    throw new Error(`OpenAI request failed: ${response.status} ${detail.slice(0, 220)}`);
   }
 
   const result = await response.json();
@@ -120,7 +119,8 @@ async function callGemini(category) {
   );
 
   if (!response.ok) {
-    throw new Error(`Gemini request failed: ${response.status}`);
+    const detail = await response.text();
+    throw new Error(`Gemini request failed: ${response.status} ${detail.slice(0, 220)}`);
   }
 
   const result = await response.json();
@@ -139,6 +139,13 @@ export default async function handler(request, response) {
 
     if (!category) {
       return response.status(400).json({ error: 'Unknown category' });
+    }
+
+    if (!process.env.OPENAI_API_KEY && !process.env.GEMINI_API_KEY) {
+      return response.status(500).json({
+        error: 'Missing API key',
+        detail: 'Set OPENAI_API_KEY or GEMINI_API_KEY in Vercel Environment Variables, then redeploy.',
+      });
     }
 
     const data = process.env.OPENAI_API_KEY ? await callOpenAI(category) : await callGemini(category);
