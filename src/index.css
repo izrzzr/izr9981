@@ -1,0 +1,369 @@
+:root {
+  color: #172033;
+  background: #f6f7fb;
+  font-family:
+    Inter, Pretendard, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px clamp(16px, 4vw, 44px);
+  border-bottom: 1px solid #dde2ed;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+}
+
+.brand,
+.topbar-actions,
+.report-title,
+.article-meta,
+.article-link,
+.notice {
+  display: flex;
+  align-items: center;
+}
+
+.brand {
+  gap: 12px;
+  min-width: 0;
+}
+
+.brand-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 8px;
+  color: #ffffff;
+  background: #315adf;
+}
+
+.brand h1,
+.report-hero h2,
+.article-card h3,
+.brand p {
+  margin: 0;
+}
+
+.brand h1 {
+  font-size: clamp(1rem, 3vw, 1.2rem);
+  letter-spacing: 0;
+}
+
+.brand p {
+  margin-top: 3px;
+  color: #687287;
+  font-size: 0.78rem;
+}
+
+.topbar-actions {
+  gap: 8px;
+}
+
+.icon-button,
+.refresh-button,
+.category-button,
+.empty-state button {
+  border: 0;
+  cursor: pointer;
+}
+
+.icon-button,
+.refresh-button {
+  height: 38px;
+  border-radius: 8px;
+}
+
+.icon-button {
+  display: grid;
+  width: 38px;
+  place-items: center;
+  color: #46536a;
+  background: #eef2f8;
+}
+
+.refresh-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 14px;
+  color: #ffffff;
+  background: #315adf;
+  font-weight: 700;
+}
+
+.refresh-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.settings-bar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(240px, 420px);
+  gap: 14px;
+  align-items: center;
+  padding: 14px clamp(16px, 4vw, 44px);
+  border-bottom: 1px solid #dde2ed;
+  background: #ffffff;
+}
+
+.settings-bar strong,
+.settings-bar span {
+  display: block;
+}
+
+.settings-bar span {
+  margin-top: 4px;
+  color: #687287;
+  font-size: 0.86rem;
+}
+
+.settings-bar input {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #ccd4e1;
+  border-radius: 8px;
+  padding: 0 12px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  width: min(1180px, 100%);
+  margin: 0 auto;
+}
+
+.sidebar {
+  position: sticky;
+  top: 75px;
+  height: calc(100vh - 75px);
+  padding: 18px 12px;
+  overflow: auto;
+  border-right: 1px solid #dde2ed;
+  background: #ffffff;
+}
+
+.category-button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 4px;
+  border-radius: 8px;
+  padding: 0 13px;
+  color: #59667a;
+  background: transparent;
+  text-align: left;
+  font-weight: 700;
+}
+
+.category-button:hover {
+  background: #f0f4fb;
+}
+
+.category-button.active {
+  color: #ffffff;
+  background: #315adf;
+}
+
+.content {
+  padding: clamp(18px, 4vw, 36px);
+}
+
+.report-hero {
+  min-height: 150px;
+  display: flex;
+  align-items: end;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  padding: clamp(22px, 4vw, 34px);
+  color: #ffffff;
+  background:
+    linear-gradient(115deg, rgba(28, 56, 140, 0.96), rgba(49, 90, 223, 0.82)),
+    url("https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1600&q=80") center/cover;
+}
+
+.report-title {
+  gap: 14px;
+}
+
+.report-title h2 {
+  font-size: clamp(1.35rem, 4vw, 2.15rem);
+}
+
+.report-title p {
+  margin: 7px 0 0;
+  color: #dfe7ff;
+  line-height: 1.5;
+}
+
+.notice {
+  gap: 8px;
+  margin-bottom: 18px;
+  border: 1px solid #f4c4c4;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: #9f2323;
+  background: #fff3f3;
+}
+
+.loading-state,
+.empty-state {
+  display: grid;
+  min-height: 320px;
+  place-items: center;
+  align-content: center;
+  gap: 14px;
+  border: 1px dashed #cbd4e2;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #59667a;
+  text-align: center;
+}
+
+.article-list {
+  display: grid;
+  gap: 16px;
+}
+
+.article-card {
+  border: 1px solid #dde2ed;
+  border-radius: 8px;
+  padding: clamp(18px, 4vw, 26px);
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(28, 43, 74, 0.06);
+}
+
+.article-meta {
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.article-meta span {
+  border-radius: 999px;
+  padding: 6px 10px;
+  color: #2448b8;
+  background: #edf2ff;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.article-meta a {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 8px;
+  color: #516078;
+  background: #f2f5fa;
+}
+
+.article-card h3 {
+  color: #172033;
+  font-size: clamp(1.12rem, 3vw, 1.45rem);
+  line-height: 1.35;
+}
+
+.original-title {
+  margin: 8px 0 18px;
+  color: #7a8495;
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+.summary {
+  margin: 0;
+  border-left: 4px solid #315adf;
+  padding: 14px 16px;
+  color: #344258;
+  background: #f6f8fc;
+  line-height: 1.75;
+}
+
+.article-link {
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 18px;
+  color: #315adf;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.empty-state button {
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #ffffff;
+  background: #315adf;
+  font-weight: 800;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .settings-bar,
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    display: flex;
+    height: auto;
+    gap: 8px;
+    padding: 12px 16px;
+    border-right: 0;
+    border-bottom: 1px solid #dde2ed;
+  }
+
+  .category-button {
+    width: auto;
+    min-width: fit-content;
+    margin-bottom: 0;
+  }
+}
